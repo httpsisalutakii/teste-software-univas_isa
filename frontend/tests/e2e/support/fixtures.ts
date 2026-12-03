@@ -1,7 +1,8 @@
 import { test as base, expect, type APIRequestContext } from '@playwright/test'
 
-const API_URL = process.env.E2E_API_URL ?? 'http://localhost:3001'
+declare const process: { env: Record<string, string | undefined> }
 
+const API_URL = process.env.E2E_API_URL ?? 'http://localhost:3001'
 // Gera um valor único por execução, para que os testes não dependam
 // dos dados uns dos outros nem dos dados do seed.
 export function unico(prefixo: string): string {
