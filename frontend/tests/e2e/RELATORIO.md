@@ -1,0 +1,10 @@
+﻿# Relatório de defeitos E2E
+
+| ID | Jornada | Passos do usuário | Após recarregar | Resultado | Defeito |
+|---|---|---|---|---|---|
+| E2E-J05-01 | J05 — Cadastro de categoria | Abrir `/categories`; clicar **Adicionar Categoria**; tentar localizar o campo **Nome:** por `getByLabel('Nome:')`. | Não alcançado: o passo de preenchimento falha antes de criar a categoria. | Falha esperada, marcada com `test.fail()`. | **RNF01:** o rótulo Nome não está associado ao campo; `getByLabel('Nome:')` não o localiza. Reproduzível no fluxo de criação. |
+| E2E-J05-02 | J05 — Edição de categoria | Preparar uma categoria pela API; abrir `/categories`; clicar **Editar** na linha; tentar localizar **Nome:** por `getByLabel('Nome:')`. | Não alcançado: o passo de preenchimento falha antes de atualizar a categoria. | Falha esperada, marcada com `test.fail()`. | **RNF01:** o rótulo Nome não está associado ao campo; `getByLabel('Nome:')` não o localiza. Reproduzível no fluxo de edição. |
+| E2E-J07-01 | J07 — Email já cadastrado | Preparar usuário via API; abrir `/users`; clicar **Adicionar Usuário**; preencher Nome e Email com o email existente; clicar **Criar**. | Não alcançado: a asserção da mensagem falha antes do recarregamento. O contexto mostra o formulário aberto com os valores digitados. | Falha esperada, marcada com `test.fail()`. A asserção exige exatamente **“Email já cadastrado”**. | **RF09:** a tela exibiu **“Erro ao salvar usuário”**, divergindo do texto exigido **“Email já cadastrado”**. Confirmado em `error-context.md`. |
+| E2E-J08-01 | J08 — Tarefa concluída | Preparar via POST usuário, categoria e tarefa com `status: 'COMPLETED'`; abrir `/tasks`; clicar **Editar**; tentar localizar Status por `getByLabel('Status:')`. | Não alcançado: a falha acontece antes de selecionar **Pendente** e clicar **Atualizar**. | Falha esperada, marcada com `test.fail()`. | **RNF01:** o rótulo Status não está associado ao campo; `getByLabel('Status:')` não o localiza. Reproduzível no fluxo de edição de tarefa. |
+
+As localizações dos controles usam somente `getByLabel`, sem fallback de seletor. As asserções de resultado permanecem inalteradas.
